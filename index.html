@@ -3,41 +3,238 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Página de libros</title>
+    <title>Galería de fondos de pantalla</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header, footer {
+            text-align: center;
+            padding: 20px;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .fondo {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .fondo img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        @media (max-width: 768px) {
+            .galeria {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .galeria {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
 
     <header>
-        <h1>Biblioteca Digital</h1>
-        <p>Bienvenido a mi página web de libros</p>
+        <h1>Galería de Fondos de Pantalla</h1>
+        <p>Bienvenido a mi página web de fondos de pantalla</p>
     </header>
 
     <main>
         <section>
-            <h2>Libros recomendados</h2>
+            <h2>Fondos de naturaleza</h2>
 
-            <article>
-                <h3>Don Quijote de la Mancha</h3>
-                <p>Autor: Miguel de Cervantes</p>
-                <p>Una de las obras más importantes de la literatura en español.</p>
-            </article>
+            <div class="galeria">
+                <article class="fondo">
+                    <a href="#">
+                        <img src="" alt="Fondo de naturaleza 1">
+                    </a>
+                </article>
 
-            <article>
-                <h3>Cien años de soledad</h3>
-                <p>Autor: Gabriel García Márquez</p>
-                <p>Novela representativa del realismo mágico latinoamericano.</p>
-            </article>
+                <article class="fondo">
+                    <a href="#">
+                        <img src="" alt="Fondo de naturaleza 2">
+                    </a>
+                </article>
 
-            <article>
-                <h3>El principito</h3>
-                <p>Autor: Antoine de Saint-Exupéry</p>
-                <p>Una historia corta con reflexiones sobre la vida, la amistad y la imaginación.</p>
-            </article>
+                <article class="fondo">
+                    <a href="#">
+                        <img src="" alt="Fondo de naturaleza 3">
+                    </a>
+                </article>
+
+                <article class="fondo">
+                    <a href="#">
+                        <img src="" alt="Fondo de naturaleza 4">
+                    </a>
+                </article>
+
+                <article class="fondo">
+                    <a href="#">
+                        <img src="" alt="Fondo de naturaleza 5">
+                    </a>
+                </article>
+
+                <article class="fondo">
+                    <a href="#">
+                        <img src="" alt="Fondo de naturaleza 6">
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <h2>Fondos espaciales</h2>
+
+            <div class="galeria">
+                <article class="fondo">
+                    <a href="#">
+                        <img src="" alt="Fondo espacial 1">
+                    </a>
+                </article>
+
+                <article class="fondo">
+                    <a href="#">
+                        <img src="" alt="Fondo espacial 2">
+                    </a>
+                </article>
+
+                <article class="fondo">
+                    <a href="#">
+                        <img src="" alt="Fondo espacial 3">
+                    </a>
+                </article>
+
+                <article class="fondo">
+                    <a href="#">
+                        <img src="" alt="Fondo espacial 4">
+                    </a>
+                </article>
+
+                <article class="fondo">
+                    <a href="#">
+                        <img src="" alt="Fondo espacial 5">
+                    </a>
+                </article>
+
+                <article class="fondo">
+                    <a href="#">
+                        <img src="" alt="Fondo espacial 6">
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <h2>Fondos abstractos</h2>
+
+            <div class="galeria">
+                <article class="fondo">
+                    <a href="#">
+                        <img src="" alt="Fondo abstracto 1">
+                    </a>
+                </article>
+
+                <article class="fondo">
+                    <a href="#">
+                        <img src="" alt="Fondo abstracto 2">
+                    </a>
+                </article>
+
+                <article class="fondo">
+                    <a href="#">
+                        <img src="" alt="Fondo abstracto 3">
+                    </a>
+                </article>
+
+                <article class="fondo">
+                    <a href="#">
+                        <img src="" alt="Fondo abstracto 4">
+                    </a>
+                </article>
+
+                <article class="fondo">
+                    <a href="#">
+                        <img src="" alt="Fondo abstracto 5">
+                    </a>
+                </article>
+
+                <article class="fondo">
+                    <a href="#">
+                        <img src="" alt="Fondo abstracto 6">
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <h2>Fondos destacados</h2>
+
+            <div class="galeria">
+                <article class="fondo">
+                    <a href="#">
+                        <img src="" alt="Fondo destacado 1">
+                    </a>
+                </article>
+
+                <article class="fondo">
+                    <a href="#">
+                        <img src="" alt="Fondo destacado 2">
+                    </a>
+                </article>
+
+                <article class="fondo">
+                    <a href="#">
+                        <img src="" alt="Fondo destacado 3">
+                    </a>
+                </article>
+
+                <article class="fondo">
+                    <a href="#">
+                        <img src="" alt="Fondo destacado 4">
+                    </a>
+                </article>
+
+                <article class="fondo">
+                    <a href="#">
+                        <img src="" alt="Fondo destacado 5">
+                    </a>
+                </article>
+
+                <article class="fondo">
+                    <a href="#">
+                        <img src="" alt="Fondo destacado 6">
+                    </a>
+                </article>
+            </div>
         </section>
     </main>
 
     <footer>
-        <p>© 2026 Página de libros</p>
+        <p>© 2026 Galería de fondos de pantalla</p>
     </footer>
 
 </body>
