@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería Wallpaper | Favoritos</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html">
+                <div>
+                    <h1>Galería Wallpaper</h1>
+                    <p>Fondos para pantalla</p>
+                </div>
+            </a>
+
+            <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Abrir menú">
+            <label class="nav-button" for="nav-toggle" aria-hidden="true">
+                <span></span>
+            </label>
+
+            <nav class="main-nav" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="catalogo.html">Galería</a></li>
+                    <li><a href="catalogo.html#naturaleza">Naturaleza</a></li>
+                    <li><a href="catalogo.html#espacio">Espacio</a></li>
+                    <li><a class="active" href="favoritos.html">Favoritos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section id="encabezado-carrito">
+            <p class="section-kicker">Selección personal</p>
+            <h2>Tus fondos favoritos</h2>
+            <p>
+                Aquí puedes guardar una selección de wallpapers de naturaleza y espacio
+                para usarlos después.
+            </p>
+        </section>
+
+        <section id="productos-carrito">
+            <h2>Fondos guardados</h2>
+
+            <div class="cart-list">
+
+                <article class="cart-item">
+                    <img src="img/naturaleza/nat1.jpg" alt="Fondo favorito de naturaleza 1">
+
+                    <div>
+                        <h3>Naturaleza 01</h3>
+                        <p>Categoría: Naturaleza</p>
+                        <small>Ideal para escritorio, laptop o tablet.</small>
+                    </div>
+
+                    <div class="cart-detail">
+                        <p>Formato</p>
+                        <strong>JPG</strong>
+                    </div>
+
+                    <div class="cart-detail">
+                        <p>Uso</p>
+                        <strong>Escritorio</strong>
+                    </div>
+
+                    <button type="button">Eliminar</button>
+                </article>
+
+                <article class="cart-item">
+                    <img src="img/espacio/esp1.jpg" alt="Fondo favorito de espacio 1">
+
+                    <div>
+                        <h3>Espacio 01</h3>
+                        <p>Categoría: Espacio</p>
+                        <small>Wallpaper oscuro para una pantalla elegante.</small>
+                    </div>
+
+                    <div class="cart-detail">
+                        <p>Formato</p>
+                        <strong>JPG</strong>
+                    </div>
+
+                    <div class="cart-detail">
+                        <p>Uso</p>
+                        <strong>Escritorio</strong>
+                    </div>
+
+                    <button type="button">Eliminar</button>
+                </article>
+
+                <article class="cart-item">
+                    <img src="img/naturaleza/nat2.jpg" alt="Fondo favorito de naturaleza 2">
+
+                    <div>
+                        <h3>Naturaleza 02</h3>
+                        <p>Categoría: Naturaleza</p>
+                        <small>Fondo natural para una pantalla más limpia.</small>
+                    </div>
+
+                    <div class="cart-detail">
+                        <p>Formato</p>
+                        <strong>JPG</strong>
+                    </div>
+
+                    <div class="cart-detail">
+                        <p>Uso</p>
+                        <strong>Móvil / PC</strong>
+                    </div>
+
+                    <button type="button">Eliminar</button>
+                </article>
+
+                <article class="cart-item">
+                    <img src="img/espacio/esp2.jpg" alt="Fondo favorito de espacio 2">
+
+                    <div>
+                        <h3>Espacio 02</h3>
+                        <p>Categoría: Espacio</p>
+                        <small>Fondo espacial para escritorio o laptop.</small>
+                    </div>
+
+                    <div class="cart-detail">
+                        <p>Formato</p>
+                        <strong>JPG</strong>
+                    </div>
+
+                    <div class="cart-detail">
+                        <p>Uso</p>
+                        <strong>Escritorio</strong>
+                    </div>
+
+                    <button type="button">Eliminar</button>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="resumen-compra">
+            <div class="summary-card">
+                <h2>Resumen</h2>
+                <p>Fondos guardados: 4</p>
+                <p>Categorías: Naturaleza y Espacio</p>
+                <p>Formato principal: JPG</p>
+
+                <div class="summary-actions">
+                    <button type="button">Limpiar favoritos</button>
+                    <a href="catalogo.html">Seguir explorando</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="carrito-vacio">
+            <div class="empty-card">
+                <h2>Sin favoritos</h2>
+                <p>Cuando guardes un fondo de pantalla, aparecerá en esta sección.</p>
+                <a class="btn btn-primary" href="catalogo.html">Ir a la galería</a>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

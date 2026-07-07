@@ -1,241 +1,170 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galería de fondos de pantalla</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-        }
-
-        header, footer {
-            text-align: center;
-            padding: 20px;
-        }
-
-        main {
-            padding: 20px;
-        }
-
-        section {
-            margin-bottom: 40px;
-        }
-
-        .galeria {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-        }
-
-        .fondo {
-            border: 1px solid #ccc;
-            padding: 10px;
-            text-align: center;
-        }
-
-        .fondo img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-        }
-
-        @media (max-width: 768px) {
-            .galeria {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 480px) {
-            .galeria {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <title>Galería Wallpaper | Inicio</title>
+    <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
 
-    <header>
-        <h1>Galería de Fondos de Pantalla</h1>
-        <p>Bienvenido a mi página web de fondos de pantalla</p>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html">
+                <div>
+                    <h1>Galería Wallpaper</h1>
+                    <p>Fondos para pantalla</p>
+                </div>
+            </a>
+
+            <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Abrir menú">
+            <label class="nav-button" for="nav-toggle" aria-hidden="true">
+                <span></span>
+            </label>
+
+            <nav class="main-nav" aria-label="Navegación principal">
+                <ul>
+                    <li><a class="active" href="index.html">Inicio</a></li>
+                    <li><a href="catalogo.html">Galería</a></li>
+                    <li><a href="catalogo.html#naturaleza">Naturaleza</a></li>
+                    <li><a href="catalogo.html#espacio">Espacio</a></li>
+                    <li><a href="favoritos.html">Favoritos</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <main>
-        <section>
-            <h2>Fondos de naturaleza</h2>
+        <section id="hero" class="container">
+            <div class="hero-copy">
+                <h2>Fondos de pantalla para todos tus dispositivos</h2>
+                <p>
+                    Explora wallpapers de naturaleza y espacio, pensados para escritorio,
+                    laptop, tablet y móvil.
+                </p>
 
-            <div class="galeria">
-                <article class="fondo">
-                    <a href="#">
-                        <img src="" alt="Fondo de naturaleza 1">
-                    </a>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="catalogo.html">Ver galería</a>
+                    <a class="btn btn-secondary" href="#productos-destacados">Fondos destacados</a>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <img src="img/naturaleza/nat1.jpg" alt="Fondo de naturaleza destacado">
+            </div>
+        </section>
+
+        <section id="productos-destacados" class="container">
+            <div class="section-heading">
+                <h2>Fondos destacados</h2>
+                <p>Una selección inicial de wallpapers visuales, limpios y listos para usar.</p>
+            </div>
+
+            <div class="card-grid">
+                <article class="wallpaper-card">
+                    <img src="img/naturaleza/nat2.jpg" alt="Fondo de naturaleza 2">
+                    <div>
+                        <p class="card-category">Naturaleza</p>
+                        <h3>Bosque Natural</h3>
+                        <p>Un fondo limpio y tranquilo para escritorio o laptop.</p>
+                        <a class="card-link" href="catalogo.html#naturaleza">Ver fondo</a>
+                    </div>
                 </article>
 
-                <article class="fondo">
-                    <a href="#">
-                        <img src="" alt="Fondo de naturaleza 2">
-                    </a>
+                <article class="wallpaper-card">
+                    <img src="img/espacio/esp1.jpg" alt="Fondo espacial 1">
+                    <div>
+                        <p class="card-category">Espacio</p>
+                        <h3>Espacio Profundo</h3>
+                        <p>Un wallpaper oscuro y elegante para pantallas grandes.</p>
+                        <a class="card-link" href="catalogo.html#espacio">Ver fondo</a>
+                    </div>
                 </article>
 
-                <article class="fondo">
-                    <a href="#">
-                        <img src="" alt="Fondo de naturaleza 3">
-                    </a>
-                </article>
-
-                <article class="fondo">
-                    <a href="#">
-                        <img src="" alt="Fondo de naturaleza 4">
-                    </a>
-                </article>
-
-                <article class="fondo">
-                    <a href="#">
-                        <img src="" alt="Fondo de naturaleza 5">
-                    </a>
-                </article>
-
-                <article class="fondo">
-                    <a href="#">
-                        <img src="" alt="Fondo de naturaleza 6">
-                    </a>
+                <article class="wallpaper-card">
+                    <img src="img/naturaleza/nat3.jpg" alt="Fondo de naturaleza 3">
+                    <div>
+                        <p class="card-category">Naturaleza</p>
+                        <h3>Paisaje Verde</h3>
+                        <p>Colores naturales para una pantalla fresca y agradable.</p>
+                        <a class="card-link" href="catalogo.html#naturaleza">Ver fondo</a>
+                    </div>
                 </article>
             </div>
         </section>
 
-        <section>
-            <h2>Fondos espaciales</h2>
+        <section id="categorias-home" class="container">
+            <div class="section-heading">
+                <h2>Categorías principales</h2>
+                <p>Elige entre fondos naturales o wallpapers espaciales.</p>
+            </div>
 
-            <div class="galeria">
-                <article class="fondo">
-                    <a href="#">
-                        <img src="" alt="Fondo espacial 1">
-                    </a>
+            <div class="card-grid">
+                <article class="wallpaper-card">
+                    <img src="img/naturaleza/nat4.jpg" alt="Categoría de fondos de naturaleza">
+                    <div>
+                        <p class="card-category">Categoría</p>
+                        <h3>Naturaleza</h3>
+                        <p>Fondos con paisajes, vegetación, montañas y ambientes naturales.</p>
+                        <a class="card-link" href="catalogo.html#naturaleza">Ver naturaleza</a>
+                    </div>
                 </article>
 
-                <article class="fondo">
-                    <a href="#">
-                        <img src="" alt="Fondo espacial 2">
-                    </a>
+                <article class="wallpaper-card">
+                    <img src="img/espacio/esp2.jpg" alt="Categoría de fondos espaciales">
+                    <div>
+                        <p class="card-category">Categoría</p>
+                        <h3>Espacio</h3>
+                        <p>Fondos con planetas, estrellas, galaxias y estética espacial.</p>
+                        <a class="card-link" href="catalogo.html#espacio">Ver espacio</a>
+                    </div>
                 </article>
 
-                <article class="fondo">
-                    <a href="#">
-                        <img src="" alt="Fondo espacial 3">
-                    </a>
-                </article>
-
-                <article class="fondo">
-                    <a href="#">
-                        <img src="" alt="Fondo espacial 4">
-                    </a>
-                </article>
-
-                <article class="fondo">
-                    <a href="#">
-                        <img src="" alt="Fondo espacial 5">
-                    </a>
-                </article>
-
-                <article class="fondo">
-                    <a href="#">
-                        <img src="" alt="Fondo espacial 6">
-                    </a>
+                <article class="wallpaper-card">
+                    <img src="img/espacio/esp3.jpg" alt="Fondo destacado espacial">
+                    <div>
+                        <p class="card-category">Destacado</p>
+                        <h3>Selección especial</h3>
+                        <p>Una mezcla de fondos llamativos para cambiar el estilo de tu pantalla.</p>
+                        <a class="card-link" href="favoritos.html">Ver favoritos</a>
+                    </div>
                 </article>
             </div>
         </section>
 
-        <section>
-            <h2>Fondos abstractos</h2>
+        <section id="beneficios">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>¿Por qué usar esta página?</h2>
+                </div>
 
-            <div class="galeria">
-                <article class="fondo">
-                    <a href="#">
-                        <img src="" alt="Fondo abstracto 1">
-                    </a>
-                </article>
+                <div class="benefit-grid">
+                    <article class="benefit-card">
+                        <h3>Categorías claras</h3>
+                        <p>Encuentra fondos de naturaleza y espacio sin perder tiempo.</p>
+                    </article>
 
-                <article class="fondo">
-                    <a href="#">
-                        <img src="" alt="Fondo abstracto 2">
-                    </a>
-                </article>
+                    <article class="benefit-card">
+                        <h3>Diseño adaptable</h3>
+                        <p>La página se acomoda mejor en computadora, tablet y celular.</p>
+                    </article>
 
-                <article class="fondo">
-                    <a href="#">
-                        <img src="" alt="Fondo abstracto 3">
-                    </a>
-                </article>
-
-                <article class="fondo">
-                    <a href="#">
-                        <img src="" alt="Fondo abstracto 4">
-                    </a>
-                </article>
-
-                <article class="fondo">
-                    <a href="#">
-                        <img src="" alt="Fondo abstracto 5">
-                    </a>
-                </article>
-
-                <article class="fondo">
-                    <a href="#">
-                        <img src="" alt="Fondo abstracto 6">
-                    </a>
-                </article>
+                    <article class="benefit-card">
+                        <h3>Vista limpia</h3>
+                        <p>Tarjetas amplias para que cada wallpaper se vea como protagonista.</p>
+                    </article>
+                </div>
             </div>
         </section>
 
-        <section>
-            <h2>Fondos destacados</h2>
-
-            <div class="galeria">
-                <article class="fondo">
-                    <a href="#">
-                        <img src="" alt="Fondo destacado 1">
-                    </a>
-                </article>
-
-                <article class="fondo">
-                    <a href="#">
-                        <img src="" alt="Fondo destacado 2">
-                    </a>
-                </article>
-
-                <article class="fondo">
-                    <a href="#">
-                        <img src="" alt="Fondo destacado 3">
-                    </a>
-                </article>
-
-                <article class="fondo">
-                    <a href="#">
-                        <img src="" alt="Fondo destacado 4">
-                    </a>
-                </article>
-
-                <article class="fondo">
-                    <a href="#">
-                        <img src="" alt="Fondo destacado 5">
-                    </a>
-                </article>
-
-                <article class="fondo">
-                    <a href="#">
-                        <img src="" alt="Fondo destacado 6">
-                    </a>
-                </article>
-            </div>
+        <section id="llamado-accion" class="container">
+            <h2>¿Listo para cambiar tu fondo?</h2>
+            <p>Explora la galería y guarda tus wallpapers favoritos para usarlos después.</p>
+            <a class="btn btn-primary" href="catalogo.html">Explorar galería</a>
         </section>
     </main>
-
-    <footer>
-        <p>© 2026 Galería de fondos de pantalla</p>
-    </footer>
-
 </body>
+
 </html>
