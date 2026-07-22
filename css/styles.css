@@ -1,323 +1,711 @@
+/*
+  WallpaperHub
+  Proyecto educativo para practicar HTML, CSS responsivo y JavaScript.
+
+  Notas para clase:
+  - Este archivo está escrito con comentarios didácticos.
+  - La mayoría de las propiedades tienen comentario a la derecha.
+  - La estrategia general es mobile first: primero estilos para celular, después media queries.
+*/
+
+/* =========================
+   Variables globales
+   ========================= */
 :root {
-    --azul: #2563eb;
-    --morado: #7c3aed;
-    --fondo: #f8fafc;
-    --texto: #0f172a;
-    --gris: #64748b;
-    --borde: #e2e8f0;
-    --radio: 18px;
-    --max: 1120px;
+  --color-primary: #6c63ff; /* Color principal de la marca: botones y acentos */
+  --color-primary-dark: #5148d9; /* Versión más oscura del color principal para hover */
+  --color-secondary: #111827; /* Color secundario: textos fuertes y fondos oscuros */
+  --color-accent: #22c55e; /* Color de acento: detalles positivos o destacados */
+  --color-bg: #f8fafc; /* Color de fondo general de la página */
+  --color-surface: #ffffff; /* Color de tarjetas, menús y paneles */
+  --color-muted: #64748b; /* Color para textos secundarios */
+  --color-text: #1e293b; /* Color principal del texto */
+  --color-border: #e2e8f0; /* Color de bordes suaves */
+  --shadow: 0 18px 45px rgba(15, 23, 42, 0.10); /* Sombra reutilizable para tarjetas */
+  --radius: 22px; /* Radio de borde general para esquinas redondeadas */
+  --container: 1120px; /* Ancho máximo del contenido principal */
 }
 
+/* =========================
+   Reset básico
+   ========================= */
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  box-sizing: border-box; /* Incluye padding y border dentro del ancho total */
+  margin: 0; /* Elimina márgenes por defecto del navegador */
+  padding: 0; /* Elimina rellenos por defecto del navegador */
 }
 
 html {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth; /* Hace más suave el desplazamiento entre secciones */
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: var(--fondo);
-    color: var(--texto);
-    line-height: 1.6;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; /* Fuente principal con alternativas del sistema */
+  background: var(--color-bg); /* Aplica el color de fondo global */
+  color: var(--color-text); /* Aplica el color de texto principal */
+  line-height: 1.6; /* Aumenta la separación entre líneas para mejorar lectura */
 }
 
 img {
-    width: 100%;
-    display: block;
-    object-fit: cover;
+  display: block; /* Evita espacios extra debajo de las imágenes */
+  max-width: 100%; /* Impide que la imagen se salga de su contenedor */
 }
 
 a {
-    color: inherit;
-    text-decoration: none;
+  color: inherit; /* El enlace hereda el color del elemento padre */
+  text-decoration: none; /* Quita el subrayado por defecto */
 }
 
-ul {
-    list-style: none;
+button,
+input,
+select,
+textarea {
+  font: inherit; /* Los controles de formulario usan la misma fuente del sitio */
 }
 
-.container {
-    width: min(100% - 32px, var(--max));
-    margin: auto;
-}
-
-.site-header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: white;
-    border-bottom: 1px solid var(--borde);
-}
-
-.header-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 14px 0;
-    position: relative;
-}
-
-.brand h1 {
-    font-size: 22px;
-}
-
-.brand p {
-    color: var(--gris);
-    font-size: 14px;
-}
-
-.main-nav ul {
-    display: flex;
-    gap: 8px;
-}
-
-.main-nav a {
-    display: block;
-    padding: 9px 14px;
-    border-radius: 999px;
-    font-weight: bold;
-}
-
-.main-nav a:hover,
-.main-nav .active {
-    background: var(--azul);
-    color: white;
-}
-
-.nav-toggle {
-    display: none;
-}
-
-.nav-button {
-    display: none;
-    width: 42px;
-    height: 42px;
-    border: 1px solid var(--borde);
-    border-radius: 10px;
-    background: white;
-    place-items: center;
-}
-
-.nav-button span,
-.nav-button span::before,
-.nav-button span::after {
-    content: "";
-    display: block;
-    width: 22px;
-    height: 2px;
-    background: var(--texto);
-    position: relative;
-}
-
-.nav-button span::before {
-    top: -7px;
-}
-
-.nav-button span::after {
-    top: 5px;
-}
-
-#hero {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
-    align-items: center;
-    padding: 64px 0;
-}
-
-.hero-copy h2,
-.section-heading h2,
-#llamado-accion h2,
-#encabezado-catalogo h2,
-#catalogo h2,
-#encabezado-carrito h2 {
-    font-size: clamp(32px, 5vw, 52px);
-    line-height: 1.1;
-    margin-bottom: 14px;
-}
-
-.section-kicker,
-.card-category {
-    color: var(--azul);
-    font-size: 13px;
-    font-weight: bold;
-    text-transform: uppercase;
-}
-
-.hero-copy p,
-.section-heading p,
-.wallpaper-card p,
-.benefit-card p,
-footer p {
-    color: var(--gris);
-}
-
-.hero-actions {
-    display: flex;
-    gap: 12px;
-    margin-top: 22px;
-    flex-wrap: wrap;
-}
-
-.btn,
-.card-link,
 button {
-    display: inline-block;
-    border: 0;
-    padding: 11px 18px;
-    border-radius: 999px;
-    font-weight: bold;
-    cursor: pointer;
+  cursor: pointer; /* Muestra la manita al pasar sobre botones */
+}
+
+/* Contenedor reutilizable para centrar contenido */
+.container {
+  width: min(100% - 2rem, var(--container)); /* Usa casi todo el ancho en móvil, pero limita en desktop */
+  margin-inline: auto; /* Centra horizontalmente el contenedor */
+}
+
+/* =========================
+   Header / navegación
+   ========================= */
+.site-header {
+  position: sticky; /* Mantiene el header visible al hacer scroll */
+  top: 0; /* Pega el header a la parte superior */
+  z-index: 10; /* Coloca el header encima de otros elementos */
+  background: rgba(248, 250, 252, 0.88); /* Fondo claro con transparencia */
+  backdrop-filter: blur(18px); /* Aplica efecto de desenfoque detrás del header */
+  border-bottom: 1px solid var(--color-border); /* Línea inferior para separar el header */
+}
+
+.header-content {
+  min-height: 72px; /* Altura mínima del header */
+  display: flex; /* Activa Flexbox para alinear logo y menú */
+  align-items: center; /* Centra verticalmente los elementos */
+  justify-content: space-between; /* Coloca logo a la izquierda y menú a la derecha */
+  gap: 1rem; /* Espacio entre elementos del header */
+}
+
+.logo {
+  display: inline-flex; /* Coloca ícono y texto del logo en línea */
+  align-items: center; /* Centra verticalmente ícono y texto */
+  gap: 0.65rem; /* Espacio entre ícono y texto */
+  font-size: 1.2rem; /* Tamaño del texto del logo */
+  font-weight: 800; /* Hace el logo más grueso */
+}
+
+.logo-icon {
+  display: inline-grid; /* Usa grid para centrar el contenido del ícono */
+  place-items: center; /* Centra horizontal y verticalmente el texto del ícono */
+  width: 40px; /* Ancho del cuadro del logo */
+  height: 40px; /* Alto del cuadro del logo */
+  color: white; /* Color del texto dentro del ícono */
+  background: var(--color-secondary); /* Fondo oscuro del ícono */
+  border-radius: 14px; /* Redondea las esquinas del ícono */
+  font-size: 0.95rem; /* Tamaño del texto dentro del ícono */
+}
+
+.menu-toggle {
+  width: 44px; /* Ancho del botón hamburguesa */
+  height: 44px; /* Alto del botón hamburguesa */
+  border: 1px solid var(--color-border); /* Borde suave del botón */
+  border-radius: 14px; /* Esquinas redondeadas del botón */
+  background: var(--color-surface); /* Fondo blanco del botón */
+  color: var(--color-secondary); /* Color del ícono hamburguesa */
+  font-size: 1.3rem; /* Tamaño del ícono hamburguesa */
+}
+
+.nav-menu {
+  position: absolute; /* Permite mostrar el menú flotando en móvil */
+  top: 72px; /* Coloca el menú debajo del header */
+  left: 1rem; /* Separación lateral izquierda en móvil */
+  right: 1rem; /* Separación lateral derecha en móvil */
+  display: none; /* Oculta el menú en móvil hasta que JS agregue la clase open */
+  flex-direction: column; /* Ordena los enlaces uno debajo de otro */
+  gap: 0.5rem; /* Espacio entre enlaces */
+  padding: 1rem; /* Espacio interno del menú */
+  background: var(--color-surface); /* Fondo blanco del menú */
+  border: 1px solid var(--color-border); /* Borde del contenedor del menú */
+  border-radius: 18px; /* Esquinas redondeadas del menú */
+  box-shadow: var(--shadow); /* Sombra para dar profundidad */
+}
+
+.nav-menu.open {
+  display: flex; /* Muestra el menú cuando se activa con JavaScript */
+}
+
+.nav-link {
+  padding: 0.75rem 0.9rem; /* Espacio interno del enlace */
+  color: var(--color-muted); /* Color gris para enlaces no activos */
+  font-weight: 700; /* Hace el texto del menú más grueso */
+  border-radius: 12px; /* Redondea el área clickeable */
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--color-secondary); /* Cambia el texto a oscuro al pasar o estar activo */
+  background: #eef2ff; /* Agrega fondo suave al enlace activo o hover */
+}
+
+.cart-link {
+  display: inline-flex; /* Coloca texto e indicador del carrito en línea */
+  align-items: center; /* Centra verticalmente los elementos del carrito */
+  gap: 0.45rem; /* Espacio entre texto y contador */
+}
+
+.cart-count {
+  display: inline-grid; /* Permite centrar el número del carrito */
+  place-items: center; /* Centra el número horizontal y verticalmente */
+  min-width: 24px; /* Ancho mínimo del contador */
+  height: 24px; /* Alto del contador */
+  padding-inline: 0.35rem; /* Espacio horizontal por si el número tiene más dígitos */
+  color: white; /* Color del número */
+  background: var(--color-primary); /* Fondo del contador */
+  border-radius: 999px; /* Hace el contador tipo píldora/círculo */
+  font-size: 0.8rem; /* Tamaño del número */
+}
+
+/* =========================
+   Botones reutilizables
+   ========================= */
+.btn {
+  display: inline-flex; /* Permite alinear texto e íconos dentro del botón */
+  align-items: center; /* Centra verticalmente el contenido */
+  justify-content: center; /* Centra horizontalmente el contenido */
+  gap: 0.45rem; /* Espacio entre texto e ícono si existe */
+  border: 0; /* Quita el borde por defecto */
+  border-radius: 999px; /* Forma de botón tipo píldora */
+  padding: 0.85rem 1.2rem; /* Espacio interno del botón */
+  font-weight: 800; /* Texto fuerte dentro del botón */
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease; /* Anima movimiento, fondo y borde */
+}
+
+.btn:hover {
+  transform: translateY(-2px); /* Eleva ligeramente el botón al pasar el mouse */
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, var(--azul), var(--morado));
-    color: white;
+  color: white; /* Texto blanco en botón principal */
+  background: var(--color-primary); /* Fondo con color principal */
 }
 
-.btn-secondary,
-.card-link,
-button {
-    background: #eaf1ff;
-    color: #1e40af;
+.btn-primary:hover {
+  background: var(--color-primary-dark); /* Oscurece el botón principal en hover */
 }
 
-.hero-image img,
-.wallpaper-card,
-.benefit-card,
-.cart-item,
-.summary-card,
-.empty-card {
-    border-radius: var(--radio);
-    border: 1px solid var(--borde);
-    background: white;
-    overflow: hidden;
+.btn-secondary {
+  color: var(--color-secondary); /* Texto oscuro para botón secundario */
+  background: var(--color-surface); /* Fondo blanco del botón secundario */
+  border: 1px solid var(--color-border); /* Borde visible del botón secundario */
 }
 
-#productos-destacados,
-#categorias-home,
-#beneficios,
-#catalogo,
-#filtros,
-#encabezado-catalogo,
-#encabezado-carrito,
-#productos-carrito,
-#resumen-compra,
-#carrito-vacio {
-    padding: 48px 0;
+.btn-small {
+  padding: 0.55rem 0.85rem; /* Reduce el espacio interno para botones pequeños */
+  font-size: 0.9rem; /* Reduce un poco el tamaño del texto */
 }
 
-.section-heading {
-    margin-bottom: 24px;
+.btn-full {
+  width: 100%; /* Hace que el botón ocupe todo el ancho disponible */
 }
 
-.card-grid,
-.catalog-grid,
-.benefit-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+/* =========================
+   Hero / portada principal
+   ========================= */
+.hero {
+  padding: 4rem 0 3rem; /* Espacio superior e inferior del hero */
+  background: radial-gradient(circle at top left, rgba(108, 99, 255, 0.18), transparent 36%), radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.14), transparent 32%); /* Fondo decorativo con dos degradados */
 }
 
-.wallpaper-card img {
-    height: 220px;
+.hero-grid {
+  display: grid; /* Activa CSS Grid para dividir contenido e imagen */
+  gap: 2rem; /* Espacio entre columnas o filas */
+  align-items: center; /* Centra verticalmente el contenido en desktop */
 }
 
-.wallpaper-card div,
-.benefit-card,
-.summary-card,
-.empty-card,
-.cart-item {
-    padding: 18px;
+.eyebrow {
+  margin-bottom: 0.75rem; /* Separación debajo del texto pequeño */
+  color: var(--color-primary); /* Color principal para destacar */
+  font-size: 0.78rem; /* Texto pequeño tipo etiqueta */
+  font-weight: 800; /* Texto grueso */
+  letter-spacing: 0.12em; /* Separa letras para estilo editorial */
+  text-transform: uppercase; /* Convierte el texto a mayúsculas */
 }
 
-.wallpaper-card h3,
+.hero h1,
+.page-hero h1 {
+  max-width: 760px; /* Limita el ancho del título para que no sea demasiado largo */
+  color: var(--color-secondary); /* Color oscuro para títulos importantes */
+  font-size: clamp(2.35rem, 8vw, 4.8rem); /* Tamaño adaptable entre mínimo y máximo */
+  line-height: 1; /* Reduce separación entre líneas del título */
+  letter-spacing: -0.06em; /* Junta ligeramente letras para efecto moderno */
+}
+
+.hero-description,
+.page-hero p {
+  max-width: 680px; /* Limita el ancho del párrafo para mejorar lectura */
+  margin-top: 1.2rem; /* Separa el texto del título */
+  color: var(--color-muted); /* Color gris para texto secundario */
+  font-size: 1.08rem; /* Tamaño ligeramente mayor al texto normal */
+}
+
+.hero-actions {
+  display: flex; /* Coloca botones en fila cuando hay espacio */
+  flex-wrap: wrap; /* Permite que los botones bajen de línea en pantallas pequeñas */
+  gap: 0.8rem; /* Espacio entre botones */
+  margin-top: 1.6rem; /* Separación respecto al texto del hero */
+}
+
+.hero-card {
+  display: grid; /* Organiza imagen y texto dentro de la tarjeta */
+  gap: 1rem; /* Espacio entre elementos de la tarjeta */
+  padding: 1.2rem; /* Espacio interno de la tarjeta */
+  background: var(--color-surface); /* Fondo blanco de la tarjeta */
+  border: 1px solid var(--color-border); /* Borde suave de la tarjeta */
+  border-radius: var(--radius); /* Esquinas redondeadas reutilizando variable */
+  box-shadow: var(--shadow); /* Sombra para destacar la tarjeta */
+}
+
+.hero-card img {
+  width: 100%; /* La imagen ocupa todo el ancho de su contenedor */
+  border-radius: 18px; /* Redondea las esquinas de la imagen */
+  background: #eef2ff; /* Fondo por si la imagen tiene transparencia */
+}
+
+.hero-card h2 {
+  margin-top: 0.55rem; /* Separación superior del subtítulo */
+  color: var(--color-secondary); /* Color oscuro del subtítulo */
+}
+
+.hero-card p {
+  color: var(--color-muted); /* Texto secundario en gris */
+}
+
+.pill {
+  display: inline-flex; /* Permite que la etiqueta se ajuste al texto */
+  padding: 0.35rem 0.7rem; /* Espacio interno pequeño */
+  color: #166534; /* Texto verde oscuro */
+  background: #dcfce7; /* Fondo verde claro */
+  border-radius: 999px; /* Forma redondeada tipo píldora */
+  font-size: 0.82rem; /* Tamaño pequeño de etiqueta */
+  font-weight: 800; /* Texto fuerte */
+}
+
+.page-hero {
+  padding: 3.4rem 0; /* Espacio vertical del encabezado de página */
+  background: linear-gradient(135deg, #eef2ff, #f8fafc 58%, #dcfce7); /* Degradado diagonal suave */
+  border-bottom: 1px solid var(--color-border); /* Línea inferior de separación */
+}
+
+/* =========================
+   Secciones generales
+   ========================= */
+.section {
+  padding: 3.5rem 0; /* Espacio vertical para cada sección */
+}
+
+.section-muted {
+  background: #eef2ff; /* Fondo alternativo para diferenciar secciones */
+}
+
+.section-header {
+  max-width: 680px; /* Limita el ancho del encabezado de sección */
+  margin-bottom: 2rem; /* Separación entre encabezado y contenido */
+}
+
+.section-header h2 {
+  color: var(--color-secondary); /* Color oscuro para títulos de sección */
+  font-size: clamp(1.8rem, 5vw, 2.7rem); /* Título adaptable según ancho de pantalla */
+  letter-spacing: -0.04em; /* Ajuste visual moderno para títulos */
+}
+
+.section-header p {
+  margin-top: 0.6rem; /* Separación entre título y descripción */
+  color: var(--color-muted); /* Texto secundario en gris */
+}
+
+/* =========================
+   Productos / tarjetas
+   ========================= */
+.products-grid {
+  display: grid; /* Activa grid para ordenar productos */
+  grid-template-columns: 1fr; /* En móvil muestra una sola columna */
+  gap: 1.2rem; /* Espacio entre tarjetas */
+}
+
+.product-card {
+  overflow: hidden; /* Oculta contenido que se salga de las esquinas redondeadas */
+  background: var(--color-surface); /* Fondo blanco de la tarjeta */
+  border: 1px solid var(--color-border); /* Borde suave de la tarjeta */
+  border-radius: var(--radius); /* Esquinas redondeadas de la tarjeta */
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07); /* Sombra suave de tarjeta */
+  transition: transform 0.2s ease, box-shadow 0.2s ease; /* Anima elevación y sombra */
+}
+
+.product-card:hover {
+  transform: translateY(-4px); /* Eleva la tarjeta al pasar el mouse */
+  box-shadow: var(--shadow); /* Aplica una sombra más fuerte en hover */
+}
+
+.product-card[hidden] {
+  display: none;
+}
+
+.product-card img {
+  width: 100%; /* Imagen al ancho completo de la tarjeta */
+  aspect-ratio: 4 / 3; /* Mantiene proporción uniforme de imagen */
+  object-fit: cover; /* Recorta la imagen para llenar el espacio sin deformarla */
+  background: #eef2ff; /* Fondo suave detrás de la imagen */
+}
+
+.product-info {
+  padding: 1.1rem; /* Espacio interno del contenido de la tarjeta */
+}
+
+.product-category {
+  color: var(--color-primary); /* Color principal para categoría */
+  font-size: 0.8rem; /* Tamaño pequeño de categoría */
+  font-weight: 800; /* Categoría en negrita */
+  text-transform: uppercase; /* Muestra la categoría en mayúsculas */
+}
+
+.product-info h3 {
+  margin-top: 0.35rem; /* Separación entre categoría y nombre */
+  color: var(--color-secondary); /* Color oscuro para nombre del producto */
+  font-size: 1.15rem; /* Tamaño del nombre del producto */
+}
+
+.product-info p {
+  margin-top: 0.35rem; /* Separación entre párrafos del producto */
+  color: var(--color-muted); /* Texto descriptivo en gris */
+  font-size: 0.95rem; /* Tamaño de texto de descripción */
+}
+
+.product-footer {
+  display: flex; /* Coloca precio y botón en la misma línea */
+  align-items: center; /* Centra verticalmente precio y botón */
+  justify-content: space-between; /* Precio a la izquierda y botón a la derecha */
+  gap: 1rem; /* Espacio entre precio y botón */
+  margin-top: 1rem; /* Separación respecto a la descripción */
+}
+
+.product-footer strong {
+  color: var(--color-secondary); /* Color oscuro para resaltar precio */
+}
+
+/* =========================
+   Filtros del catálogo
+   ========================= */
+.filters {
+  display: flex; /* Coloca botones de filtros en fila */
+  flex-wrap: wrap; /* Permite que bajen de línea en móvil */
+  gap: 0.65rem; /* Espacio entre filtros */
+  margin-bottom: 1.4rem; /* Separación entre filtros y productos */
+}
+
+.filter-button {
+  border: 1px solid var(--color-border); /* Borde suave del filtro */
+  border-radius: 999px; /* Filtro con forma de píldora */
+  padding: 0.65rem 1rem; /* Espacio interno del filtro */
+  color: var(--color-muted); /* Texto gris para estado normal */
+  background: var(--color-surface); /* Fondo blanco del filtro */
+  font-weight: 800; /* Texto fuerte en filtros */
+}
+
+.filter-button:hover,
+.filter-button.active {
+  color: white; /* Texto blanco cuando está activo o en hover */
+  background: var(--color-secondary); /* Fondo oscuro para filtro activo */
+  border-color: var(--color-secondary); /* Borde del mismo color que el fondo */
+}
+
+.empty-message {
+  margin-top: 1.5rem; /* Separación respecto a productos o filtros */
+  padding: 1rem; /* Espacio interno del mensaje */
+  color: var(--color-muted); /* Texto gris */
+  text-align: center; /* Centra el mensaje */
+  background: var(--color-surface); /* Fondo blanco */
+  border: 1px dashed var(--color-border); /* Borde punteado para indicar estado vacío */
+  border-radius: 16px; /* Esquinas redondeadas del mensaje */
+}
+
+/* =========================
+   Beneficios
+   ========================= */
+.benefits-grid {
+  display: grid; /* Activa grid para los beneficios */
+  gap: 1rem; /* Espacio entre tarjetas de beneficios */
+}
+
+.benefit-card {
+  padding: 1.35rem; /* Espacio interno de cada beneficio */
+  background: var(--color-surface); /* Fondo blanco de la tarjeta */
+  border: 1px solid var(--color-border); /* Borde suave */
+  border-radius: var(--radius); /* Esquinas redondeadas */
+}
+
+.benefit-icon {
+  display: inline-grid; /* Permite centrar el ícono */
+  place-items: center; /* Centra el ícono horizontal y verticalmente */
+  width: 46px; /* Ancho del cuadro del ícono */
+  height: 46px; /* Alto del cuadro del ícono */
+  margin-bottom: 0.8rem; /* Separación entre ícono y título */
+  background: #f8fafc; /* Fondo claro para el ícono */
+  border-radius: 14px; /* Esquinas redondeadas del fondo del ícono */
+  font-size: 1.35rem; /* Tamaño del ícono */
+}
+
 .benefit-card h3 {
-    margin: 6px 0;
+  color: var(--color-secondary); /* Color oscuro del título del beneficio */
 }
 
-.card-meta {
-    display: flex;
-    gap: 8px;
-    margin: 12px 0;
-    flex-wrap: wrap;
+.benefit-card p {
+  margin-top: 0.35rem; /* Separación entre título y descripción */
+  color: var(--color-muted); /* Descripción en gris */
 }
 
-.card-meta span {
-    background: #eef2ff;
-    color: #1e40af;
-    padding: 4px 9px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: bold;
+/* =========================
+   Carrito de compras
+   ========================= */
+.cart-layout {
+  display: grid; /* Activa grid para panel del carrito y resumen */
+  gap: 1.2rem; /* Espacio entre paneles */
+  align-items: start; /* Alinea los paneles en la parte superior */
 }
 
-@media (max-width: 800px) {
-    .nav-button {
-        display: grid;
-    }
-
-    .main-nav {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: white;
-        border: 1px solid var(--borde);
-        border-radius: 0 0 16px 16px;
-    }
-
-    .nav-toggle:checked~.main-nav {
-        display: block;
-    }
-
-    .main-nav ul {
-        flex-direction: column;
-        padding: 12px;
-    }
-
-    #hero {
-        grid-template-columns: 1fr;
-        padding: 40px 0;
-    }
-
-    .card-grid,
-    .catalog-grid,
-    .benefit-grid,
-    .footer-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .hero-actions,
-    .btn {
-        width: 100%;
-    }
-
-    .btn {
-        text-align: center;
-    }
+.cart-panel,
+.summary-card {
+  padding: 1.2rem; /* Espacio interno de los paneles */
+  background: var(--color-surface); /* Fondo blanco */
+  border: 1px solid var(--color-border); /* Borde suave */
+  border-radius: var(--radius); /* Esquinas redondeadas */
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07); /* Sombra ligera */
 }
 
-@media (max-width: 500px) {
-    .container {
-        width: min(100% - 20px, var(--max));
-    }
+.cart-header {
+  display: flex; /* Prepara encabezado flexible */
+  flex-direction: column; /* En móvil ordena elementos en columna */
+  gap: 0.9rem; /* Espacio entre elementos del encabezado */
+  margin-bottom: 1rem; /* Separación debajo del encabezado */
+}
 
-    .brand h1 {
-        font-size: 18px;
-    }
+.cart-header h2,
+.summary-card h2 {
+  color: var(--color-secondary); /* Color oscuro para títulos del carrito */
+}
 
-    .brand p {
-        display: none;
-    }
+.cart-items {
+  display: grid; /* Organiza productos del carrito en columna */
+  gap: 0.85rem; /* Espacio entre productos del carrito */
+}
 
-    .wallpaper-card img {
-        height: 180px;
-    }
+.cart-item {
+  display: grid; /* Usa grid para miniatura y datos del producto */
+  grid-template-columns: 78px 1fr; /* Primera columna fija para imagen y segunda flexible */
+  gap: 0.9rem; /* Espacio entre imagen y contenido */
+  padding: 0.8rem; /* Espacio interno del producto */
+  border: 1px solid var(--color-border); /* Borde del producto */
+  border-radius: 18px; /* Esquinas redondeadas del producto */
+}
+
+.cart-item img {
+  width: 78px; /* Ancho de miniatura */
+  height: 78px; /* Alto de miniatura */
+  object-fit: cover; /* Ajusta la imagen sin deformarla */
+  border-radius: 14px; /* Redondea miniatura */
+  background: #eef2ff; /* Fondo suave detrás de la miniatura */
+}
+
+.cart-item h3 {
+  color: var(--color-secondary); /* Color oscuro del nombre del producto */
+  font-size: 1rem; /* Tamaño del nombre del producto en carrito */
+}
+
+.cart-item p {
+  color: var(--color-muted); /* Texto secundario del carrito */
+  font-size: 0.92rem; /* Tamaño del texto secundario */
+}
+
+.cart-item-actions {
+  display: flex; /* Coloca botones de cantidad y eliminar en fila */
+  flex-wrap: wrap; /* Permite que los botones bajen de línea si no caben */
+  align-items: center; /* Centra verticalmente botones */
+  gap: 0.5rem; /* Espacio entre botones */
+  margin-top: 0.65rem; /* Separación respecto a la información del producto */
+}
+
+.quantity-button,
+.remove-button {
+  border: 1px solid var(--color-border); /* Borde de botones pequeños */
+  background: var(--color-bg); /* Fondo claro de botones pequeños */
+  border-radius: 10px; /* Esquinas redondeadas */
+  font-weight: 800; /* Texto o símbolo en negrita */
+}
+
+.quantity-button {
+  width: 34px; /* Ancho del botón de cantidad */
+  height: 34px; /* Alto del botón de cantidad */
+}
+
+.remove-button {
+  padding: 0.45rem 0.7rem; /* Espacio interno del botón eliminar */
+  color: #dc2626; /* Color rojo para acción destructiva */
+}
+
+.empty-cart {
+  display: grid; /* Permite centrar el estado vacío */
+  place-items: center; /* Centra todo el contenido */
+  gap: 0.5rem; /* Espacio entre ícono, texto y botón */
+  padding: 2rem 1rem; /* Espacio interno del estado vacío */
+  text-align: center; /* Centra el texto */
+}
+
+.empty-cart span {
+  font-size: 2.5rem; /* Tamaño grande del ícono del carrito vacío */
+}
+
+.empty-cart p {
+  max-width: 420px; /* Limita ancho del texto para que se lea cómodo */
+  color: var(--color-muted); /* Texto secundario en gris */
+}
+
+.summary-card {
+  position: sticky; /* Mantiene el resumen visible al hacer scroll en desktop */
+  top: 92px; /* Distancia desde arriba considerando el header sticky */
+}
+
+.summary-row {
+  display: flex; /* Coloca etiqueta y cantidad en una fila */
+  align-items: center; /* Centra verticalmente los elementos */
+  justify-content: space-between; /* Manda texto a la izquierda y monto a la derecha */
+  gap: 1rem; /* Espacio entre texto y monto */
+  padding: 0.9rem 0; /* Espacio vertical de cada fila del resumen */
+  border-bottom: 1px solid var(--color-border); /* Línea divisoria entre filas */
+}
+
+.summary-total {
+  margin-bottom: 1rem; /* Espacio debajo de la fila total */
+  border-bottom: 0; /* Quita línea inferior del total */
+  font-size: 1.2rem; /* Hace el total más grande */
+}
+
+.summary-note {
+  margin-top: 0.9rem; /* Separación respecto a los botones */
+  color: var(--color-muted); /* Texto gris para nota */
+  font-size: 0.9rem; /* Tamaño pequeño de nota */
+  text-align: center; /* Centra la nota */
+}
+
+/* =========================
+   Toast / mensaje emergente
+   ========================= */
+.toast {
+  position: fixed; /* Coloca el toast fijo en pantalla */
+  left: 50%; /* Lo posiciona desde el centro horizontal */
+  bottom: 1rem; /* Separación desde la parte inferior */
+  z-index: 20; /* Lo coloca encima del contenido */
+  width: min(92vw, 420px); /* Ancho adaptable con máximo de 420px */
+  padding: 0.9rem 1rem; /* Espacio interno del mensaje */
+  color: white; /* Texto blanco */
+  text-align: center; /* Texto centrado */
+  background: var(--color-secondary); /* Fondo oscuro */
+  border-radius: 999px; /* Forma tipo píldora */
+  box-shadow: var(--shadow); /* Sombra del toast */
+  transform: translate(-50%, 140%); /* Lo oculta debajo de la pantalla */
+  opacity: 0; /* Lo hace invisible inicialmente */
+  transition: transform 0.25s ease, opacity 0.25s ease; /* Anima entrada y salida */
+}
+
+.toast.show {
+  transform: translate(-50%, 0); /* Sube el toast a posición visible */
+  opacity: 1; /* Hace visible el toast */
+}
+
+/* =========================
+   Footer
+   ========================= */
+.site-footer {
+  padding: 1.4rem 0; /* Espacio vertical del footer */
+  color: #cbd5e1; /* Texto gris claro */
+  background: var(--color-secondary); /* Fondo oscuro del footer */
+}
+
+.footer-content {
+  display: flex; /* Activa flexbox para el footer */
+  flex-direction: column; /* En móvil acomoda contenido en columna */
+  gap: 0.7rem; /* Espacio entre elementos del footer */
+  align-items: center; /* Centra elementos horizontalmente */
+  justify-content: space-between; /* Distribuye contenido cuando hay espacio */
+  text-align: center; /* Centra texto en móvil */
+}
+
+.footer-content a {
+  color: white; /* Enlaces del footer en blanco */
+  font-weight: 800; /* Enlaces con mayor peso visual */
+}
+
+/* =========================
+   Breakpoints responsivos
+   ========================= */
+@media (min-width: 640px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr); /* Desde 640px, productos en 2 columnas */
+  }
+
+  .cart-header {
+    flex-direction: row; /* Encabezado del carrito en fila */
+    align-items: center; /* Centra elementos verticalmente */
+    justify-content: space-between; /* Separa título y acciones */
+  }
+}
+
+@media (min-width: 768px) {
+  .menu-toggle {
+    display: none; /* Oculta botón hamburguesa en tablet/desktop */
+  }
+
+  .nav-menu {
+    position: static; /* El menú deja de ser flotante */
+    display: flex; /* Muestra el menú siempre en desktop */
+    flex-direction: row; /* Enlaces en fila */
+    align-items: center; /* Centra enlaces verticalmente */
+    width: auto; /* El menú ocupa solo lo necesario */
+    padding: 0; /* Quita padding usado en móvil */
+    background: transparent; /* Quita fondo blanco del menú móvil */
+    border: 0; /* Quita borde del menú móvil */
+    box-shadow: none; /* Quita sombra del menú móvil */
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.1fr 0.9fr; /* Divide hero en texto e imagen */
+  }
+
+  .benefits-grid {
+    grid-template-columns: repeat(3, 1fr); /* Muestra beneficios en 3 columnas */
+  }
+
+  .footer-content {
+    flex-direction: row; /* Footer en fila para pantallas medianas */
+    text-align: left; /* Alinea texto a la izquierda en desktop */
+  }
+}
+
+@media (min-width: 980px) {
+  .catalog-grid {
+    grid-template-columns: repeat(4, 1fr); /* Catálogo en 4 columnas en pantallas grandes */
+  }
+
+  .products-grid:not(.catalog-grid) {
+    grid-template-columns: repeat(3, 1fr); /* Productos destacados en 3 columnas */
+  }
+
+  .cart-layout {
+    grid-template-columns: minmax(0, 1fr) 360px; /* Carrito flexible + resumen fijo de 360px */
+  }
 }

@@ -1,170 +1,66 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galería Wallpaper | Favoritos</title>
-    <link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Favoritos | WallpaperHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
-
 <body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a href="index.html" class="logo" aria-label="Ir al inicio"><span class="logo-icon">▣</span><span>WallpaperHub</span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav class="nav-menu" id="nav-menu">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="catalogo.html" class="nav-link">Galería</a>
+        <a href="favoritos.html" class="nav-link cart-link active">Favoritos <span class="cart-count" data-favorites-count>0</span></a>
+      </nav>
+    </div>
+  </header>
 
-    <header class="site-header">
-        <div class="container header-inner">
-            <a class="brand" href="index.html">
-                <div>
-                    <h1>Galería Wallpaper</h1>
-                    <p>Fondos para pantalla</p>
-                </div>
-            </a>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Favoritos</p>
+        <h1>Tu selección de fondos.</h1>
+        <p>Los wallpapers se mantienen guardados en este navegador aunque cambies de página.</p>
+      </div>
+    </section>
 
-            <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Abrir menú">
-            <label class="nav-button" for="nav-toggle" aria-hidden="true">
-                <span></span>
-            </label>
-
-            <nav class="main-nav" aria-label="Navegación principal">
-                <ul>
-                    <li><a href="index.html">Inicio</a></li>
-                    <li><a href="catalogo.html">Galería</a></li>
-                    <li><a href="catalogo.html#naturaleza">Naturaleza</a></li>
-                    <li><a href="catalogo.html#espacio">Espacio</a></li>
-                    <li><a class="active" href="favoritos.html">Favoritos</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <main class="container">
-
-        <section id="encabezado-carrito">
-            <p class="section-kicker">Selección personal</p>
-            <h2>Tus fondos favoritos</h2>
-            <p>
-                Aquí puedes guardar una selección de wallpapers de naturaleza y espacio
-                para usarlos después.
-            </p>
-        </section>
-
-        <section id="productos-carrito">
+    <section class="section">
+      <div class="container cart-layout">
+        <div class="cart-panel">
+          <div class="cart-header">
             <h2>Fondos guardados</h2>
+            <button class="btn btn-secondary btn-small" id="vaciar-favoritos">Vaciar favoritos</button>
+          </div>
+          <div id="favoritos-contenedor" class="cart-items"></div>
+          <div class="empty-cart" id="favoritos-vacio" hidden>
+            <span>♡</span>
+            <h3>Tu lista está vacía</h3>
+            <p>Guarda algunos wallpapers desde la galería para verlos aquí.</p>
+            <a href="catalogo.html" class="btn btn-primary">Ir a la galería</a>
+          </div>
+        </div>
 
-            <div class="cart-list">
+        <aside class="summary-card">
+          <h2>Resumen</h2>
+          <div class="summary-row"><span>Fondos guardados</span><strong id="total-favoritos">0</strong></div>
+          <div class="summary-row"><span>Naturaleza</span><strong id="total-naturaleza">0</strong></div>
+          <div class="summary-row summary-total"><span>Espacio</span><strong id="total-espacio">0</strong></div>
+          <a class="btn btn-primary btn-full" href="catalogo.html">Seguir explorando</a>
+          <p class="summary-note">Puedes abrir o descargar cada imagen desde tu selección.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
 
-                <article class="cart-item">
-                    <img src="img/naturaleza/nat1.jpg" alt="Fondo favorito de naturaleza 1">
-
-                    <div>
-                        <h3>Naturaleza 01</h3>
-                        <p>Categoría: Naturaleza</p>
-                        <small>Ideal para escritorio, laptop o tablet.</small>
-                    </div>
-
-                    <div class="cart-detail">
-                        <p>Formato</p>
-                        <strong>JPG</strong>
-                    </div>
-
-                    <div class="cart-detail">
-                        <p>Uso</p>
-                        <strong>Escritorio</strong>
-                    </div>
-
-                    <button type="button">Eliminar</button>
-                </article>
-
-                <article class="cart-item">
-                    <img src="img/espacio/esp1.jpg" alt="Fondo favorito de espacio 1">
-
-                    <div>
-                        <h3>Espacio 01</h3>
-                        <p>Categoría: Espacio</p>
-                        <small>Wallpaper oscuro para una pantalla elegante.</small>
-                    </div>
-
-                    <div class="cart-detail">
-                        <p>Formato</p>
-                        <strong>JPG</strong>
-                    </div>
-
-                    <div class="cart-detail">
-                        <p>Uso</p>
-                        <strong>Escritorio</strong>
-                    </div>
-
-                    <button type="button">Eliminar</button>
-                </article>
-
-                <article class="cart-item">
-                    <img src="img/naturaleza/nat2.jpg" alt="Fondo favorito de naturaleza 2">
-
-                    <div>
-                        <h3>Naturaleza 02</h3>
-                        <p>Categoría: Naturaleza</p>
-                        <small>Fondo natural para una pantalla más limpia.</small>
-                    </div>
-
-                    <div class="cart-detail">
-                        <p>Formato</p>
-                        <strong>JPG</strong>
-                    </div>
-
-                    <div class="cart-detail">
-                        <p>Uso</p>
-                        <strong>Móvil / PC</strong>
-                    </div>
-
-                    <button type="button">Eliminar</button>
-                </article>
-
-                <article class="cart-item">
-                    <img src="img/espacio/esp2.jpg" alt="Fondo favorito de espacio 2">
-
-                    <div>
-                        <h3>Espacio 02</h3>
-                        <p>Categoría: Espacio</p>
-                        <small>Fondo espacial para escritorio o laptop.</small>
-                    </div>
-
-                    <div class="cart-detail">
-                        <p>Formato</p>
-                        <strong>JPG</strong>
-                    </div>
-
-                    <div class="cart-detail">
-                        <p>Uso</p>
-                        <strong>Escritorio</strong>
-                    </div>
-
-                    <button type="button">Eliminar</button>
-                </article>
-
-            </div>
-        </section>
-
-        <section id="resumen-compra">
-            <div class="summary-card">
-                <h2>Resumen</h2>
-                <p>Fondos guardados: 4</p>
-                <p>Categorías: Naturaleza y Espacio</p>
-                <p>Formato principal: JPG</p>
-
-                <div class="summary-actions">
-                    <button type="button">Limpiar favoritos</button>
-                    <a href="catalogo.html">Seguir explorando</a>
-                </div>
-            </div>
-        </section>
-
-        <section id="carrito-vacio">
-            <div class="empty-card">
-                <h2>Sin favoritos</h2>
-                <p>Cuando guardes un fondo de pantalla, aparecerá en esta sección.</p>
-                <a class="btn btn-primary" href="catalogo.html">Ir a la galería</a>
-            </div>
-        </section>
-    </main>
+  <footer class="site-footer"><div class="container footer-content"><p>&copy; 2026 WallpaperHub. Proyecto educativo de HTML, CSS y JS.</p><a href="catalogo.html">Seguir explorando</a></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
 </body>
-
 </html>

@@ -1,170 +1,138 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galería Wallpaper | Inicio</title>
-    <link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WallpaperHub | Fondos de pantalla</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
-
 <body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a href="index.html" class="logo" aria-label="Ir al inicio">
+        <span class="logo-icon">▣</span>
+        <span>WallpaperHub</span>
+      </a>
 
-    <header class="site-header">
-        <div class="container header-inner">
-            <a class="brand" href="index.html">
-                <div>
-                    <h1>Galería Wallpaper</h1>
-                    <p>Fondos para pantalla</p>
-                </div>
-            </a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
 
-            <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Abrir menú">
-            <label class="nav-button" for="nav-toggle" aria-hidden="true">
-                <span></span>
-            </label>
+      <nav class="nav-menu" id="nav-menu">
+        <a href="index.html" class="nav-link active">Inicio</a>
+        <a href="catalogo.html" class="nav-link">Galería</a>
+        <a href="favoritos.html" class="nav-link cart-link">Favoritos <span class="cart-count" data-favorites-count>0</span></a>
+      </nav>
+    </div>
+  </header>
 
-            <nav class="main-nav" aria-label="Navegación principal">
-                <ul>
-                    <li><a class="active" href="index.html">Inicio</a></li>
-                    <li><a href="catalogo.html">Galería</a></li>
-                    <li><a href="catalogo.html#naturaleza">Naturaleza</a></li>
-                    <li><a href="catalogo.html#espacio">Espacio</a></li>
-                    <li><a href="favoritos.html">Favoritos</a></li>
-                </ul>
-            </nav>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Fondos para todos tus dispositivos</p>
+          <h1>Dale una nueva vista a tu pantalla.</h1>
+          <p class="hero-description">
+            Wallpapers de naturaleza y espacio para escritorio, laptop, tablet y móvil.
+          </p>
+          <div class="hero-actions">
+            <a href="catalogo.html" class="btn btn-primary">Ver galería</a>
+            <a href="#destacados" class="btn btn-secondary">Fondos destacados</a>
+          </div>
         </div>
-    </header>
 
-    <main>
-        <section id="hero" class="container">
-            <div class="hero-copy">
-                <h2>Fondos de pantalla para todos tus dispositivos</h2>
-                <p>
-                    Explora wallpapers de naturaleza y espacio, pensados para escritorio,
-                    laptop, tablet y móvil.
-                </p>
+        <div class="hero-card" aria-label="Fondo destacado">
+          <img src="img/naturaleza/nat1.jpg" alt="Paisaje natural destacado" />
+          <div>
+            <span class="pill">Selección especial</span>
+            <h2>Horizonte natural</h2>
+            <p>Un fondo limpio y tranquilo para renovar tu escritorio.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                <div class="hero-actions">
-                    <a class="btn btn-primary" href="catalogo.html">Ver galería</a>
-                    <a class="btn btn-secondary" href="#productos-destacados">Fondos destacados</a>
-                </div>
+    <section class="section" id="destacados">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Selección rápida</p>
+          <h2>Fondos destacados</h2>
+          <p>Guarda tus favoritos y encuéntralos después desde cualquier página del sitio.</p>
+        </div>
+
+        <div class="products-grid">
+          <article class="product-card" data-id="wp-001" data-nombre="Horizonte natural" data-categoria="Naturaleza" data-imagen="img/naturaleza/nat1.jpg">
+            <img src="img/naturaleza/nat1.jpg" alt="Fondo Horizonte natural" />
+            <div class="product-info">
+              <span class="product-category">Naturaleza</span>
+              <h3>Horizonte natural</h3>
+              <p>Colores suaves para un escritorio tranquilo y despejado.</p>
+              <div class="product-footer">
+                <strong>2560 × 1600</strong>
+                <button class="btn btn-small btn-primary btn-agregar">Guardar</button>
+              </div>
             </div>
+          </article>
 
-            <div class="hero-image">
-                <img src="img/naturaleza/nat1.jpg" alt="Fondo de naturaleza destacado">
+          <article class="product-card" data-id="wp-002" data-nombre="Bosque profundo" data-categoria="Naturaleza" data-imagen="img/naturaleza/nat2.jpg">
+            <img src="img/naturaleza/nat2.jpg" alt="Fondo Bosque profundo" />
+            <div class="product-info">
+              <span class="product-category">Naturaleza</span>
+              <h3>Bosque profundo</h3>
+              <p>Una escena verde y envolvente para tu pantalla principal.</p>
+              <div class="product-footer">
+                <strong>3840 × 2160</strong>
+                <button class="btn btn-small btn-primary btn-agregar">Guardar</button>
+              </div>
             </div>
-        </section>
+          </article>
 
-        <section id="productos-destacados" class="container">
-            <div class="section-heading">
-                <h2>Fondos destacados</h2>
-                <p>Una selección inicial de wallpapers visuales, limpios y listos para usar.</p>
+          <article class="product-card" data-id="wp-005" data-nombre="Nebulosa violeta" data-categoria="Espacio" data-imagen="img/espacio/esp1.jpg">
+            <img src="img/espacio/esp1.jpg" alt="Fondo Nebulosa violeta" />
+            <div class="product-info">
+              <span class="product-category">Espacio</span>
+              <h3>Nebulosa violeta</h3>
+              <p>Un wallpaper oscuro y elegante para pantallas grandes.</p>
+              <div class="product-footer">
+                <strong>2048 × 1152</strong>
+                <button class="btn btn-small btn-primary btn-agregar">Guardar</button>
+              </div>
             </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-            <div class="card-grid">
-                <article class="wallpaper-card">
-                    <img src="img/naturaleza/nat2.jpg" alt="Fondo de naturaleza 2">
-                    <div>
-                        <p class="card-category">Naturaleza</p>
-                        <h3>Bosque Natural</h3>
-                        <p>Un fondo limpio y tranquilo para escritorio o laptop.</p>
-                        <a class="card-link" href="catalogo.html#naturaleza">Ver fondo</a>
-                    </div>
-                </article>
+    <section class="section section-muted">
+      <div class="container benefits-grid">
+        <article class="benefit-card">
+          <span class="benefit-icon">🖼️</span>
+          <h3>Imágenes en alta resolución</h3>
+          <p>Fondos preparados para verse bien en computadoras, tablets y móviles.</p>
+        </article>
+        <article class="benefit-card">
+          <span class="benefit-icon">📱</span>
+          <h3>Diseño responsivo</h3>
+          <p>La galería se adapta a celular, tablet y escritorio.</p>
+        </article>
+        <article class="benefit-card">
+          <span class="benefit-icon">♥</span>
+          <h3>Favoritos locales</h3>
+          <p>JavaScript conserva tu selección en el navegador con localStorage.</p>
+        </article>
+      </div>
+    </section>
+  </main>
 
-                <article class="wallpaper-card">
-                    <img src="img/espacio/esp1.jpg" alt="Fondo espacial 1">
-                    <div>
-                        <p class="card-category">Espacio</p>
-                        <h3>Espacio Profundo</h3>
-                        <p>Un wallpaper oscuro y elegante para pantallas grandes.</p>
-                        <a class="card-link" href="catalogo.html#espacio">Ver fondo</a>
-                    </div>
-                </article>
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 WallpaperHub. Proyecto educativo de HTML, CSS y JS.</p>
+      <a href="catalogo.html">Explorar galería</a>
+    </div>
+  </footer>
 
-                <article class="wallpaper-card">
-                    <img src="img/naturaleza/nat3.jpg" alt="Fondo de naturaleza 3">
-                    <div>
-                        <p class="card-category">Naturaleza</p>
-                        <h3>Paisaje Verde</h3>
-                        <p>Colores naturales para una pantalla fresca y agradable.</p>
-                        <a class="card-link" href="catalogo.html#naturaleza">Ver fondo</a>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <section id="categorias-home" class="container">
-            <div class="section-heading">
-                <h2>Categorías principales</h2>
-                <p>Elige entre fondos naturales o wallpapers espaciales.</p>
-            </div>
-
-            <div class="card-grid">
-                <article class="wallpaper-card">
-                    <img src="img/naturaleza/nat4.jpg" alt="Categoría de fondos de naturaleza">
-                    <div>
-                        <p class="card-category">Categoría</p>
-                        <h3>Naturaleza</h3>
-                        <p>Fondos con paisajes, vegetación, montañas y ambientes naturales.</p>
-                        <a class="card-link" href="catalogo.html#naturaleza">Ver naturaleza</a>
-                    </div>
-                </article>
-
-                <article class="wallpaper-card">
-                    <img src="img/espacio/esp2.jpg" alt="Categoría de fondos espaciales">
-                    <div>
-                        <p class="card-category">Categoría</p>
-                        <h3>Espacio</h3>
-                        <p>Fondos con planetas, estrellas, galaxias y estética espacial.</p>
-                        <a class="card-link" href="catalogo.html#espacio">Ver espacio</a>
-                    </div>
-                </article>
-
-                <article class="wallpaper-card">
-                    <img src="img/espacio/esp3.jpg" alt="Fondo destacado espacial">
-                    <div>
-                        <p class="card-category">Destacado</p>
-                        <h3>Selección especial</h3>
-                        <p>Una mezcla de fondos llamativos para cambiar el estilo de tu pantalla.</p>
-                        <a class="card-link" href="favoritos.html">Ver favoritos</a>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <section id="beneficios">
-            <div class="container">
-                <div class="section-heading">
-                    <h2>¿Por qué usar esta página?</h2>
-                </div>
-
-                <div class="benefit-grid">
-                    <article class="benefit-card">
-                        <h3>Categorías claras</h3>
-                        <p>Encuentra fondos de naturaleza y espacio sin perder tiempo.</p>
-                    </article>
-
-                    <article class="benefit-card">
-                        <h3>Diseño adaptable</h3>
-                        <p>La página se acomoda mejor en computadora, tablet y celular.</p>
-                    </article>
-
-                    <article class="benefit-card">
-                        <h3>Vista limpia</h3>
-                        <p>Tarjetas amplias para que cada wallpaper se vea como protagonista.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="llamado-accion" class="container">
-            <h2>¿Listo para cambiar tu fondo?</h2>
-            <p>Explora la galería y guarda tus wallpapers favoritos para usarlos después.</p>
-            <a class="btn btn-primary" href="catalogo.html">Explorar galería</a>
-        </section>
-    </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
 </body>
-
 </html>

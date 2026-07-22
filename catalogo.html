@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galería | WallpaperHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a href="index.html" class="logo" aria-label="Ir al inicio"><span class="logo-icon">▣</span><span>WallpaperHub</span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav class="nav-menu" id="nav-menu">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="catalogo.html" class="nav-link active">Galería</a>
+        <a href="favoritos.html" class="nav-link cart-link">Favoritos <span class="cart-count" data-favorites-count>0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Galería</p>
+        <h1>Un fondo para cada estilo.</h1>
+        <p>Filtra por categoría y guarda tus imágenes favoritas. Todo funciona con JavaScript en tu navegador.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filters" aria-label="Filtros de fondos">
+          <button class="filter-button active" data-filtro="todos">Todos</button>
+          <button class="filter-button" data-filtro="naturaleza">Naturaleza</button>
+          <button class="filter-button" data-filtro="espacio">Espacio</button>
+        </div>
+
+        <div class="products-grid catalog-grid">
+          <article class="product-card" data-categoria="naturaleza" data-id="wp-001" data-nombre="Horizonte natural" data-imagen="img/naturaleza/nat1.jpg">
+            <img src="img/naturaleza/nat1.jpg" alt="Fondo Horizonte natural" />
+            <div class="product-info"><span class="product-category">Naturaleza</span><h3>Horizonte natural</h3><p>Un paisaje amplio para una pantalla tranquila.</p><div class="product-footer"><strong>2560 × 1600</strong><button class="btn btn-small btn-primary btn-agregar">Guardar</button></div></div>
+          </article>
+          <article class="product-card" data-categoria="naturaleza" data-id="wp-002" data-nombre="Bosque profundo" data-imagen="img/naturaleza/nat2.jpg">
+            <img src="img/naturaleza/nat2.jpg" alt="Fondo Bosque profundo" />
+            <div class="product-info"><span class="product-category">Naturaleza</span><h3>Bosque profundo</h3><p>Vegetación intensa en alta resolución.</p><div class="product-footer"><strong>3840 × 2160</strong><button class="btn btn-small btn-primary btn-agregar">Guardar</button></div></div>
+          </article>
+          <article class="product-card" data-categoria="naturaleza" data-id="wp-003" data-nombre="Paisaje verde" data-imagen="img/naturaleza/nat3.jpg">
+            <img src="img/naturaleza/nat3.jpg" alt="Fondo Paisaje verde" />
+            <div class="product-info"><span class="product-category">Naturaleza</span><h3>Paisaje verde</h3><p>Colores frescos para renovar el escritorio.</p><div class="product-footer"><strong>3840 × 2160</strong><button class="btn btn-small btn-primary btn-agregar">Guardar</button></div></div>
+          </article>
+          <article class="product-card" data-categoria="naturaleza" data-id="wp-004" data-nombre="Montañas serenas" data-imagen="img/naturaleza/nat4.jpg">
+            <img src="img/naturaleza/nat4.jpg" alt="Fondo Montañas serenas" />
+            <div class="product-info"><span class="product-category">Naturaleza</span><h3>Montañas serenas</h3><p>Un fondo natural, sobrio y relajante.</p><div class="product-footer"><strong>1920 × 1200</strong><button class="btn btn-small btn-primary btn-agregar">Guardar</button></div></div>
+          </article>
+          <article class="product-card" data-categoria="espacio" data-id="wp-005" data-nombre="Nebulosa violeta" data-imagen="img/espacio/esp1.jpg">
+            <img src="img/espacio/esp1.jpg" alt="Fondo Nebulosa violeta" />
+            <div class="product-info"><span class="product-category">Espacio</span><h3>Nebulosa violeta</h3><p>Profundidad y color para una pantalla oscura.</p><div class="product-footer"><strong>2048 × 1152</strong><button class="btn btn-small btn-primary btn-agregar">Guardar</button></div></div>
+          </article>
+          <article class="product-card" data-categoria="espacio" data-id="wp-006" data-nombre="Galaxia distante" data-imagen="img/espacio/esp2.jpg">
+            <img src="img/espacio/esp2.jpg" alt="Fondo Galaxia distante" />
+            <div class="product-info"><span class="product-category">Espacio</span><h3>Galaxia distante</h3><p>Estrellas y contrastes para tu escritorio.</p><div class="product-footer"><strong>2048 × 1152</strong><button class="btn btn-small btn-primary btn-agregar">Guardar</button></div></div>
+          </article>
+          <article class="product-card" data-categoria="espacio" data-id="wp-007" data-nombre="Planeta azul" data-imagen="img/espacio/esp3.jpg">
+            <img src="img/espacio/esp3.jpg" alt="Fondo Planeta azul" />
+            <div class="product-info"><span class="product-category">Espacio</span><h3>Planeta azul</h3><p>Un ambiente espacial limpio y moderno.</p><div class="product-footer"><strong>2048 × 1152</strong><button class="btn btn-small btn-primary btn-agregar">Guardar</button></div></div>
+          </article>
+          <article class="product-card" data-categoria="espacio" data-id="wp-008" data-nombre="Universo profundo" data-imagen="img/espacio/esp4.jpg">
+            <img src="img/espacio/esp4.jpg" alt="Fondo Universo profundo" />
+            <div class="product-info"><span class="product-category">Espacio</span><h3>Universo profundo</h3><p>Una vista oscura pensada para pantallas grandes.</p><div class="product-footer"><strong>2048 × 1152</strong><button class="btn btn-small btn-primary btn-agregar">Guardar</button></div></div>
+          </article>
+        </div>
+        <p class="empty-message" id="sin-resultados" hidden>No hay fondos en esta categoría.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-content"><p>&copy; 2026 WallpaperHub. Proyecto educativo de HTML, CSS y JS.</p><a href="favoritos.html">Ver favoritos</a></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
